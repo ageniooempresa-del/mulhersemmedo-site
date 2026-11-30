@@ -6,12 +6,57 @@
 <!-- COLE AQUI O CÓDIGO BASE DO PIXEL DA META -->
 </head>
 <body>
-<title>Regata Sem Medo</title>
+<title>Regata Sem Medo</title><link rel="preload" as="image" href="img/axila-real.webp" fetchpriority="high">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Descubra em 1 minuto a rotina caseira e segura para deixar a sua axila mais uniforme.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" href="fonts/f1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/f2.woff2" as="font" type="font/woff2" crossorigin><style>@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/f0.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/f1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/f2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/f2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/f2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/f2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
 <style>
 /* Layout: coluna única de celular (máx. 480px). Quiz em telas que trocam; depois, página de vendas na mesma rolagem com botão fixo. Identidade do e-book, tema claro único de propósito. */
 :root{
@@ -433,7 +478,7 @@ function video(){
 /* Antes e depois REAIS de testadoras, com autorização escrita, sem edição: {antes:"img/ana-antes.jpg", depois:"img/ana-depois.jpg", nome:"Ana, 29", semana:"Semana 10"}. Vazio = o carrossel não aparece. */
 var ANTES_DEPOIS = [];
 /* Casos de atendimentos presenciais da profissional que criou o método, usados com autorização das clientes. Sempre com a legenda que deixa claro que não são do método caseiro. */
-var CASOS_CLINICA = ["img/caso5.jpg","img/caso6.jpg","img/caso7.jpg"];
+var CASOS_CLINICA = ["img/caso5.webp","img/caso6.webp","img/caso7.webp"];
 function casos(){
   if(!CASOS_CLINICA.length) return "";
   return '<section class="band"><span class="eyebrow">Mancha na axila tem jeito</span><h2>Ela pode ficar uniforme de novo</h2><div class="car car-one" id="car2">'+
@@ -558,7 +603,7 @@ function cover(){
     '<p class="sub">Com o Regata Sem Medo: 10 minutos por noite, sem limão e sem bicarbonato.</p>'+
     '<ul class="xlist"><li>Chega de escolher a blusa pensando no braço</li><li>Chega de gastar com receita que piora a mancha</li><li>Chega de esconder o braço nas fotos</li></ul>'+
     '<button class="btn" id="start">COMEÇAR</button>'+
-    '<figure class="frame"><span class="frame-tag">Resultado real de cliente</span><img src="img/axila-real.jpg" alt="Cliente mostrando a axila com o tom uniforme depois do tratamento" width="470" height="582"><figcaption>Resultado após ela <i>descobrir isso…</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
+    '<figure class="frame"><span class="frame-tag">Resultado real de cliente</span><img fetchpriority="high" decoding="async" src="img/axila-real.webp" alt="Cliente mostrando a axila com o tom uniforme depois do tratamento" width="470" height="582"><figcaption>Resultado após ela <i>descobrir isso…</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
     '<p class="note">Para maiores de 18 anos. Informativo, não substitui consulta médica.</p></section>';
   document.getElementById("start").onclick=function(){ track("QuizStart"); go(0); };
 }
@@ -627,7 +672,7 @@ function sales(sit){
   '<section class="screen offer-hero"><span class="eyebrow">Agora você sabe a causa</span>'+
     '<h2>Chegou a hora de voltar a '+esc(sit)+' sem medo</h2>'+
     '<p class="lead">O <b>Regata Sem Medo</b> ataca a raiz do escurecimento e devolve à sua axila um tom uniforme, de um jeito seguro, feito em casa, em poucos minutos por noite.</p>'+
-    '<figure class="frame"><span class="frame-tag">Você pode ter esse resultado</span><img src="img/axila-real.jpg" alt="Cliente mostrando a axila com o tom uniforme depois de seguir o método" width="470" height="582"><figcaption>Você pode ter <i>esse resultado</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
+    '<figure class="frame"><span class="frame-tag">Você pode ter esse resultado</span><img loading="lazy" decoding="async" src="img/axila-real.webp" alt="Cliente mostrando a axila com o tom uniforme depois de seguir o método" width="470" height="582"><figcaption>Você pode ter <i>esse resultado</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
     '<ul class="ticks"><li>Para de piorar já na primeira semana</li><li>Sem limão, sem bicarbonato, sem arriscar a pele</li><li>Sem clínica, sem sessão, sem sair de casa</li></ul>'+
     urgency()+cta()+'</section>'+
 
