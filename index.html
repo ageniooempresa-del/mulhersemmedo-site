@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- COLE AQUI O CÓDIGO BASE DO PIXEL DA META -->
+</head>
+<body>
+<title>Regata Sem Medo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Descubra em 1 minuto a rotina caseira e segura para deixar a sua axila mais uniforme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: coluna única de celular (máx. 480px). Quiz em telas que trocam; depois, página de vendas na mesma rolagem com botão fixo. Identidade do e-book, tema claro único de propósito. */
+:root{
+  --plum:#4B1F3F; --plum2:#6E3460; --rose:#E98E8A; --rose2:#F6C9C3; --peach:#FBE6DC; --cream:#FFF8F4;
+  --mint:#3E9C86; --mint2:#D7F0E8; --coral:#C7402F; --coral2:#FBDDD8; --ink:#3A2A33; --muted:#7D6873; --white:#FFFFFF;
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Nunito",system-ui,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:14px 110px;min-height:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--plum);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:31px}h2{font-size:27px}h3{font-size:20px}
+p{margin:0}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--serif);font-size:19px;color:var(--plum);padding:6px 0 12px}
+.brand i{color:var(--rose);font-style:italic}
+.bar{height:6px;background:var(--rose2);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.bar span{display:block;height:100%;width:0;background:var(--plum);border-radius:9px;transition:width .35s ease}
+.screen{display:flex;flex-direction:column;gap:16px;animation:in .35s ease both}
+@keyframes in{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.sub{color:var(--muted);font-size:15.5px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:700 16.5px var(--sans);color:var(--ink);background:var(--white);border:2px solid var(--rose2);border-radius:16px;padding:15px 16px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--rose)}
+.opt:active{transform:scale(.99)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.opt .ico{flex:none;width:34px;height:34px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:17px}
+.opt.sel{border-color:var(--plum);background:var(--peach)}
+.opt.multi::after{content:"";margin-left:auto;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--rose)}
+.opt.multi.sel::after{background:var(--plum);border-color:var(--plum);box-shadow:inset 0 0 0 4px var(--peach)}
+.btn{display:block;width:100%;text-align:center;font:800 17.5px var(--sans);letter-spacing:.01em;color:#fff;background:var(--mint);border:0;border-radius:16px;padding:17px 18px;cursor:pointer;text-decoration:none;box-shadow:0 6px 0 #2E7766;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #2E7766}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn small{display:block;font-weight:600;font-size:12.5px;opacity:.9}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.card{background:var(--white);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--rose2)}
+.card.peach{background:var(--peach);border-color:transparent}
+.card.mint{background:var(--mint2);border-color:transparent}
+.card.coral{background:var(--coral2);border-color:transparent}
+.card.plum{background:var(--plum);border-color:transparent;color:#F8E9E4}
+.card.plum h2,.card.plum h3{color:#fff}
+ul.l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.hero-img{display:block;width:62%;max-width:100%;margin:4px auto 0;border-radius:6px;box-shadow:0 18px 40px -12px rgba(75,31,63,.45);transform:rotate(-3deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font-size:13px;font-weight:700;color:var(--plum);background:var(--white);border:1px solid var(--rose2);border-radius:99px;padding:5px 12px}
+/* loading */
+.loader{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:30px;text-align:center}
+.ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--plum) var(--p,0%),var(--rose2) 0);display:flex;align-items:center;justify-content:center}
+.ring b{width:86px;height:86px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;font-weight:400;color:var(--plum)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;text-align:left;width:100%}
+.steps li{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600}
+.steps li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--rose2)}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 4px var(--cream)}
+.hug{background:var(--white);border-left:4px solid var(--rose);border-radius:4px 14px 14px 4px;padding:12px 14px;font-size:15px;color:var(--plum2)}
+.hug.warn{border-left-color:var(--coral);background:var(--coral2);color:var(--ink)}
+.hug b{color:var(--plum)}
+/* resultado */
+.profile{display:inline-block;align-self:flex-start;background:var(--plum);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;padding:5px 12px;border-radius:99px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--plum);font-size:14px}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.timeline div{background:var(--white);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.timeline b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--rose)}
+.timeline span{font-size:12.5px;line-height:1.3}
+.pill-top{align-self:center;background:var(--coral);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:99px}
+.xlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.xlist li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;font-weight:700;font-size:15.5px}
+.xlist li::before{content:"✕";width:24px;height:24px;border-radius:50%;background:var(--coral2);color:var(--coral);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.cycle span{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;line-height:1.25;position:relative}
+.cycle span:not(:last-child)::after{content:"›";position:absolute;right:-6px;top:50%;transform:translateY(-50%);color:#F2B6AE;font-weight:800}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--rose2);border-radius:16px;overflow:hidden;background:var(--white)}
+.spec div{padding:10px 12px;border-bottom:1px solid var(--rose2);font-size:14.5px}
+.spec div:nth-child(odd){color:var(--muted);font-weight:700;background:var(--cream)}
+.spec div:nth-last-child(-n+2){border-bottom:0}
+.ingr{display:flex;flex-direction:column;gap:10px}
+.ingr div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:var(--white);border:1px solid var(--rose2);border-radius:14px;padding:10px 12px}
+.ingr i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:20px}
+.ingr b{color:var(--plum)}
+.ingr p{font-size:14px}
+.ingr .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);background:var(--mint2);border-radius:99px;padding:1px 8px;margin-left:4px}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:h}
+.how li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;counter-increment:h}
+.how li::before{content:counter(h);width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.skip{background:none;border:0;color:var(--plum2);font:700 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;align-self:center}
+.deps{display:flex;flex-direction:column;gap:10px}
+.dep{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;background:var(--white);border:1px solid var(--rose2);border-radius:16px;padding:12px}
+.dep img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.dep b{color:var(--plum)}
+.dep .stars{color:#E0A526;letter-spacing:2px;font-size:13px}
+.foot a{color:var(--plum2)}
+.cookie{position:fixed;left:0;right:0;top:0;z-index:30;background:var(--plum);color:#F8E9E4;font-size:13px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.cookie .in{max-width:480px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.cookie a{color:#F2B6AE}
+.cookie button{flex:none;background:var(--mint);color:#fff;border:0;border-radius:10px;font:800 13px var(--sans);padding:9px 14px;cursor:pointer}
+.nw{white-space:nowrap}
+.back{align-self:flex-start;background:none;border:0;color:var(--muted);font:700 14px var(--sans);cursor:pointer;padding:0 0 8px}
+.skip.mini{font-size:12.5px;font-weight:600;color:var(--muted)}
+.anchor{font-size:14px;color:var(--ink);background:var(--white);border:1px dashed var(--rose);border-radius:12px;padding:8px 12px}
+.anchor s{color:var(--muted)}
+.promise{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:15px}
+.promise div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.promise div::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--mint2);color:var(--mint);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.urg{background:var(--coral2);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14.5px;text-align:center}
+.phone{width:56%;margin:0 auto;aspect-ratio:10/16;border:9px solid var(--plum);border-radius:30px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(75,31,63,.45);background:var(--plum)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block}
+/* ajuste visual: ritmo, enquadramento e alinhamento no celular */
+[hidden]{display:none!important}
+.app{overflow-x:clip}
+.screen{gap:14px}
+h1{font-size:29px}h2{font-size:25px}
+.hero-img{width:46%;height:auto;transform:rotate(-2deg);margin-top:2px}
+.xlist{background:var(--white);border:1px solid var(--rose2);border-radius:16px;padding:14px;gap:10px}
+.cycle{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cycle span:not(:last-child)::after{content:none}
+.cycle span{font-size:12.5px;padding:8px 6px}
+.cycle span::before{content:attr(data-n);display:block;font-size:10px;opacity:.7}
+.timeline span{font-size:12px}
+.card.guar{flex-direction:row;align-items:center}
+.sales{gap:0;margin-top:34px}
+.sales>section{padding:28px 0;border-top:1px solid var(--rose2)}
+.sales>section:first-child{border-top:0;padding-top:0}
+.sales .eyebrow,.sales>section>h2{text-align:center}
+.sales>section>h2{font-size:24px}
+.offer-hero{background:linear-gradient(180deg,var(--peach),var(--cream));border-radius:26px;padding:24px 16px 20px;text-align:center}
+.offer-hero h2{font-size:24px}
+.phone{width:44%;border-width:7px;border-radius:24px}
+.promise{background:var(--white);border-radius:16px;padding:12px 14px;border:1px solid var(--rose2)}
+.price{margin-top:2px}
+.ingr{gap:8px}
+.ingr div{padding:9px 12px;grid-template-columns:34px minmax(0,1fr)}
+.ingr i{width:34px;height:34px;font-size:17px}
+.ingr p{font-size:13.5px;line-height:1.45}
+.spec div{font-size:14px;padding:9px 12px}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details+details{margin-top:0}
+.gallery figcaption{font-size:12px}
+.vs ul{font-size:13.5px}
+.cookie{top:auto;bottom:12px;left:12px;right:12px;border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px -10px rgba(75,31,63,.5)}
+body.has-sticky .cookie{bottom:96px}
+.cookie .in{gap:10px}
+.cookie p{font-size:12.5px;line-height:1.4}
+/* PC: quiz e resultado em coluna central; oferta larga com seções em 2 colunas */
+@media (min-width:900px){
+  body{font-size:17px}
+  .app{max-width:1040px;padding-top:28px}
+  .app>.brand,.app>.back,.app>.bar,.app>.screen,.app>.loader{max-width:580px;width:100%;margin-left:auto;margin-right:auto}
+  .app>.brand{font-size:22px}
+  h1{font-size:38px}
+  .sales{margin-top:56px}
+  .sales>section{padding:48px 0}
+  .sales>section>*{max-width:760px;width:100%;margin-left:auto;margin-right:auto}
+  .sales>section>h2{font-size:32px}
+  .offer-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:48px;row-gap:14px;align-items:center;padding:44px 48px;text-align:left}
+  .offer-hero>*{grid-column:2;max-width:none!important;margin:0!important}
+  .sales .offer-hero>.eyebrow{text-align:left}
+  .sales .offer-hero>h2{font-size:34px;text-align:left}
+  .offer-hero>.phone{grid-column:1;grid-row:1 / span 9;width:72%;justify-self:center;margin:0 auto!important}
+  .offer-hero .price{justify-content:flex-start}
+  .offer-hero .note,.offer-hero .urg{text-align:left}
+  .inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+  .sales .gallery{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px!important}
+  .ingr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px!important}
+  .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-width:900px!important}
+  .vs{gap:16px}
+  .vs .card{padding:20px}
+  .vs ul,.ingr p{font-size:15px}
+  .cookie{left:auto;right:20px;max-width:420px}
+  .sticky .in{max-width:420px}
+}
+@media (hover:hover){ .btn:hover{filter:brightness(1.05)} .opt:hover{background:#FFFBF9} }
+/* vendas */
+.sales{display:flex;flex-direction:column;gap:26px;margin-top:26px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.price .v{font-family:var(--serif);font-size:46px;color:var(--plum);line-height:1}
+.price .c{font-size:14px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gallery figure{margin:0;background:var(--white);border-radius:12px;padding:6px;border:1px solid var(--rose2);display:flex;flex-direction:column;gap:6px}
+.gallery img{width:100%;border-radius:6px;display:block}
+.gallery figcaption{font-size:12.5px;font-weight:700;color:var(--plum);text-align:center;padding-bottom:2px}
+.inside{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.inside li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.inside li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--mint2);color:var(--mint);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs .card{padding:14px}
+.vs h3{font-size:17px}
+.vs ul{font-size:14px;padding-left:18px;margin:0;display:flex;flex-direction:column;gap:5px}
+.guar{display:flex;gap:14px;align-items:center}
+.seal{flex:none;width:78px;height:78px;border-radius:50%;background:var(--mint);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:10.5px;letter-spacing:.06em;line-height:1.1;text-align:center}
+.seal b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:0}
+details{background:var(--white);border:1px solid var(--rose2);border-radius:14px;padding:13px 15px}
+details+details{margin-top:8px}
+summary{font-weight:800;color:var(--plum);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--rose)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;font-size:15px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,248,244,.96);backdrop-filter:blur(6px);border-top:1px solid var(--rose2);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sticky .in{max-width:480px;margin:0 auto}
+.foot{font-size:12px;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:6px;padding-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* vendas v2: faixas de cor, leitura fácil */
+html{overflow-x:clip}
+.app{overflow-x:visible}
+.sales{gap:0;margin-top:34px}
+.sales>section{padding:40px 0;border-top:0;display:flex;flex-direction:column;gap:16px}
+.sales>section:first-child{padding-top:0}
+.sales .eyebrow{text-align:center}
+.sales h2{text-align:center;font-size:27px}
+.band{position:relative}
+.band.plum,.band.peach,.band.mint{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(18px,calc(50vw - 50% + 18px))!important;padding-right:max(18px,calc(50vw - 50% + 18px))!important}
+.band.plum{background:linear-gradient(160deg,#4B1F3F,#6E3460);color:#F8E9E4}
+.band.plum h2{color:#fff}.band.plum .eyebrow{color:#F2B6AE}
+.band.peach{background:var(--peach)}
+.band.mint{background:var(--mint2)}
+.lead{font-size:17px;line-height:1.6;color:var(--ink)}
+.lead.c{text-align:center}
+.offer-hero .lead{text-align:center}
+.sales>section.offer-hero{padding:28px 16px 22px;border-radius:26px}
+.photo{width:100%;border-radius:22px;display:block;aspect-ratio:4/5;object-fit:cover;box-shadow:0 18px 40px -16px rgba(75,31,63,.45)}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.ticks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-weight:700;font-size:16px;line-height:1.4}
+.ticks li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--mint);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ticks.big li{font-size:16.5px;background:var(--white);border-radius:14px;padding:12px}
+.pricebox{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--white);border-radius:20px;padding:16px;border:2px solid var(--rose2)}
+.pricebox .from{font-size:14px;color:var(--muted)}
+.pricebox .v{font-family:var(--serif);font-size:52px;line-height:1.05;color:var(--plum)}
+.pricebox .c{font-size:13.5px;color:var(--muted);font-weight:700}
+.trust{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+.moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moments div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.moments b{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.moments span{font-size:14.5px;line-height:1.45}
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.loop span{background:var(--coral2);color:var(--coral);font-weight:800;font-size:14px;text-align:center;border-radius:12px;padding:12px 6px}
+.solve{background:var(--plum);color:#F8E9E4;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.solve h3{color:#fff;font-size:22px}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.benefits div{background:var(--white);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.benefits i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.benefits h3{font-size:19px}
+.benefits p{font-size:14.5px;line-height:1.45}
+.journey{list-style:none;margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:14px;border-left:3px solid var(--rose2);margin-left:10px}
+.journey li{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--white);border-radius:16px;padding:14px;border:1px solid var(--rose2)}
+.journey li::before{content:"";position:absolute;left:-34px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--cream)}
+.journey b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--plum)}
+.journey span{font-size:15.5px}
+.honest{text-align:center;font-weight:700;color:var(--plum2);font-size:15px}
+.offer-card{background:linear-gradient(180deg,var(--peach),#fff);border:2px solid var(--rose);border-radius:26px;padding:24px 18px;display:flex;flex-direction:column;gap:14px;text-align:center;box-shadow:0 20px 50px -24px rgba(75,31,63,.4)}
+.offer-card h2{font-size:30px}
+.guarantee{display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--rose2);border-radius:22px;padding:18px}
+.guarantee h3{font-size:21px}
+.guarantee p{font-size:15px;margin-top:4px}
+@media (min-width:900px){
+  .sales>section{padding:64px 0;gap:20px}
+  .sales>section>*{max-width:760px;width:100%;margin-left:auto;margin-right:auto}
+  .sales h2{font-size:36px}
+  .sales>section.offer-hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:56px;row-gap:16px;align-items:center;padding:52px 56px}
+  .offer-hero>.phone{width:70%}
+  .sales .offer-hero>h2{font-size:40px;text-align:left}
+  .offer-hero .lead{text-align:left}
+  .offer-hero>.phone,.offer-hero>.photo,.offer-hero>.frame{grid-column:1;grid-row:1 / span 10;justify-self:center;margin:0 auto!important}
+  .offer-hero>.frame{width:86%;max-width:380px}
+  .offer-hero>.photo{width:100%}
+  .offer-hero .pricebox{align-items:flex-start}
+  .offer-hero .trust{text-align:left}
+  .moments,.benefits{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px!important}
+  .loop{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .journey{max-width:640px!important}
+  .ticks.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offer-card{max-width:560px!important;padding:36px}
+  .guarantee{max-width:640px!important}
+  .faq{max-width:900px!important}
+  .sales>section>.btn{max-width:420px}
+}
+/* v3: dores e conversas */
+.pains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pains li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:13px 14px;font-weight:700;font-size:16px;line-height:1.4;color:#fff}
+.pains li::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid #F2B6AE;box-shadow:inset 0 0 0 4px transparent}
+.lead b{color:var(--plum)}
+.offer-card .ticks{align-self:center;max-width:420px}
+.chats{display:grid;gap:14px}
+.wa{border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -16px rgba(0,0,0,.35);background:#ECE5DD}
+.wa-top{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:10px 14px}
+.wa-top img,.wa-av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#25D366;display:flex;align-items:center;justify-content:center;font-weight:800}
+.wa-body{display:flex;flex-direction:column;gap:6px;padding:12px}
+.wa-body p{align-self:flex-start;max-width:85%;background:#fff;border-radius:0 10px 10px 10px;padding:7px 10px 4px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-body p.me{align-self:flex-end;background:#DCF8C6;border-radius:10px 0 10px 10px}
+.wa-body small{display:block;text-align:right;font-size:10.5px;color:#7a8a7f;margin-top:2px}
+@media (min-width:900px){
+  .pains{max-width:640px!important}
+  .chats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px!important}
+}
+/* carrossel antes e depois */
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;background:var(--white);border:1px solid var(--rose2)}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ba div{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--peach)}
+.ba img{width:100%;height:100%;object-fit:cover;display:block}
+.ba span{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:3px 10px}
+.ba span.d{background:var(--mint)}
+.slide figcaption{text-align:center;font-size:14px;color:var(--muted)}
+.slide figcaption b{color:var(--plum)}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--rose2);cursor:pointer}
+.dots i.on{background:var(--plum);width:22px;border-radius:9px}
+@media (min-width:900px){ .car{max-width:640px!important} }
+/* foto da capa do quiz com moldura */
+.frame{position:relative;width:80%;max-width:340px;margin:18px auto 4px;background:#fff;padding:10px 10px 14px;border-radius:24px;border:2px solid var(--rose2);box-shadow:0 22px 44px -16px rgba(75,31,63,.45);transform:rotate(-1.5deg)}
+.frame::before{content:"";position:absolute;inset:-9px;border:2px dashed var(--rose);border-radius:30px;opacity:.55;pointer-events:none}
+.frame img{display:block;width:100%;height:auto;border-radius:16px}
+.frame figcaption{margin-top:10px;font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--plum);text-align:center}
+.frame figcaption i{color:var(--rose);font-style:italic}
+.frame-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(1.5deg);background:var(--plum);color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;white-space:nowrap;border-radius:99px;padding:5px 12px;z-index:1}
+.tag-cl{position:absolute;left:10px;top:10px;z-index:1;background:rgba(75,31,63,.85);color:#fff;font-weight:800;font-size:11.5px;border-radius:99px;padding:4px 10px}
+.one{position:relative;background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.one img{width:100%;height:100%;object-fit:contain;display:block}
+/* resultado v2 */
+.res{gap:14px}
+.res-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 4px}
+.res-badge{display:inline-flex;align-items:center;gap:6px;background:var(--mint2);color:var(--mint);font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:6px 14px}
+.res-badge::before{content:"✓";width:18px;height:18px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.res-head h1{font-size:32px}
+.res-head h1 em{color:var(--rose);font-style:italic}
+.pf{background:linear-gradient(155deg,#4B1F3F,#6E3460);color:#F8E9E4;border-radius:24px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px -20px rgba(75,31,63,.6)}
+.pf .eyebrow{color:#F2B6AE}
+.pf h3{color:#fff;font-size:24px}
+.pf p{font-size:14.5px;line-height:1.5;opacity:.92}
+.pf p b{color:#fff}
+.flow{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:18px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:rgba(242,182,174,.55)}
+.flow b{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #F2B6AE;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.flow li:last-child b{background:#F2B6AE;color:var(--plum)}
+.flow span{font-size:12px;font-weight:700;line-height:1.25;color:#fff}
+.cz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--white);border:1px solid var(--rose2);border-radius:22px;padding:18px}
+.cz-ico{width:44px;height:44px;border-radius:14px;background:var(--peach);color:var(--rose);font-family:var(--serif);font-size:26px;display:flex;align-items:center;justify-content:center}
+.cz h3{font-size:22px;margin:4px 0 4px}
+.cz p{font-size:15px;line-height:1.5;color:var(--ink)}
+.soft{background:var(--peach);border-radius:18px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.soft b{color:var(--plum)}
+.fd{background:var(--white);border:1px solid var(--rose2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.fd h3{font-size:20px}
+.fd ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fd li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;background:var(--coral2);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;color:var(--ink)}
+.fd li::before{content:"✕";width:26px;height:26px;border-radius:50%;background:#fff;color:var(--coral);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fd .tip{font-size:14px;line-height:1.5;color:var(--muted)}
+.fd .tip b{color:var(--plum)}
+.pl{background:var(--mint2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pl h3{font-size:20px}
+.pl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl-row div{background:#fff;border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--mint)}
+.pl-row b{font-family:var(--serif);font-weight:400;font-size:16px;color:var(--plum);line-height:1.15}
+.pl-row span{font-size:12.5px;line-height:1.35}
+@media (min-width:900px){ .res-head h1{font-size:42px} .pl-row span{font-size:13.5px} }
+.frame figcaption small{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;line-height:1.4;color:var(--muted)}
+/* botão + frase de segurança; vídeo */
+.cta{display:flex;flex-direction:column;gap:10px;width:100%}
+.safe{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;text-align:left;font-size:13.5px;line-height:1.45;color:var(--muted);background:var(--white);border:1px solid var(--mint2);border-radius:12px;padding:9px 12px}
+.safe svg{width:22px;height:22px;fill:var(--mint)}
+.safe b{color:var(--plum)}
+.vid{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--plum);box-shadow:0 20px 44px -18px rgba(75,31,63,.55);border:6px solid #fff;outline:2px solid var(--rose2)}
+.vid video{display:block;width:100%;max-height:78vh;background:#000}
+@media (min-width:900px){
+  .sales>section>.cta{max-width:440px}
+  .offer-card .cta{max-width:none}
+  .vid{max-width:460px!important}
+}
+/* garantia v2 */
+
+.gbox{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--white);border:1px solid var(--mint2);border-radius:26px;padding:62px 20px 24px;margin-top:46px;box-shadow:0 24px 50px -28px rgba(30,110,90,.45);width:100%}
+.gseal{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:96px;height:96px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--mint2),0 14px 26px -10px rgba(30,110,90,.6)}
+.gseal span{color:#fff;font-weight:800;font-size:11px;line-height:1.1;text-transform:uppercase;letter-spacing:.04em}
+.gseal b{display:block;font-family:var(--serif);font-size:38px;line-height:1;letter-spacing:0}
+.gbox h2{margin:0}
+.glead{font-size:16px;line-height:1.55;max-width:520px}
+.glead b{color:var(--plum)}
+.gsteps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;width:100%}
+.gsteps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--cream,#FFF7F4);border:1px solid var(--rose2);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.35;color:var(--plum)}
+.gsteps li b{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.gfoot{font-size:14px;color:var(--muted);font-style:italic}
+@media (min-width:900px){
+  .gbox{max-width:860px!important;padding:66px 40px 32px;margin-left:auto;margin-right:auto}
+  .gsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gsteps li{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px 14px}
+}
+</style>
+
+<div class="app" id="app" aria-live="polite"></div>
+<div class="cookie" id="cookie" hidden><div class="in"><p>Usamos cookies para medir o desempenho dos anúncios. Veja a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p><button id="cookieOk">Entendi</button></div></div>
+
+<script>
+/* ===== CONFIGURAR ANTES DE PUBLICAR =====
+   CHECKOUT_URL: link do checkout (Cakto, Wiven etc.). Os parâmetros UTM da URL do anúncio são repassados ao checkout (UTMify).
+   Pixel da Meta: cole o código base do pixel no <head> da hospedagem. Este arquivo dispara os eventos se window.fbq existir. */
+var CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmx3kjmz9004m01octd4z3xk3?offer=9QVS6XL";
+var PRICE = "R$ 47";
+/* Suporte e nome do vendedor: aparecem no rodapé. EMPRESA vazio = a linha não aparece. */
+var SUPORTE_EMAIL = "contato@suabeleza.com";
+var EMPRESA = "";
+/* Revisão profissional: preencha só quando houver (ex.: "Dra. Fulana, dermatologista, CRM 00000"). Vazio = não aparece. */
+var REVISAO = "";
+/* Depoimentos reais, com autorização: {nome:"Ana, 31", texto:"...", foto:"img/dep-ana.jpg"}. Vazio = a seção não aparece. */
+var DEPOIMENTOS = [];
+/* Imagens ilustrativas da página de vendas (nunca antes/depois nem depoimento). Vazio = o espaço não aparece. */
+var FOTOS = {hero:"", imagine:""};
+/* Conversas reais de WhatsApp, com autorização: {nome:"Ana", foto:"", msgs:[{de:"ela", t:"...", h:"21:14"},{de:"nos", t:"...", h:"21:20"}]}. Vazio = a seção não aparece. */
+var CONVERSAS = [];
+/* Vídeo da profissional (MP4 vertical ou horizontal, até 60 s): {src:"img/video.mp4", poster:"img/video-capa.jpg"}. Vazio = a seção não aparece. */
+var VIDEO = {src:"", poster:""};
+function video(){
+  if(!VIDEO.src) return "";
+  return '<section class="band"><span class="eyebrow">Assista antes de decidir</span><h2>Por que a sua axila escurece, em 1 minuto</h2>'+
+    '<div class="vid"><video src="'+esc(VIDEO.src)+'"'+(VIDEO.poster?' poster="'+esc(VIDEO.poster)+'"':'')+' controls playsinline preload="metadata"></video></div></section>';
+}
+/* Antes e depois REAIS de testadoras, com autorização escrita, sem edição: {antes:"img/ana-antes.jpg", depois:"img/ana-depois.jpg", nome:"Ana, 29", semana:"Semana 10"}. Vazio = o carrossel não aparece. */
+var ANTES_DEPOIS = [];
+/* Casos de atendimentos presenciais da profissional que criou o método, usados com autorização das clientes. Sempre com a legenda que deixa claro que não são do método caseiro. */
+var CASOS_CLINICA = ["img/caso5.jpg","img/caso6.jpg","img/caso7.jpg"];
+function casos(){
+  if(!CASOS_CLINICA.length) return "";
+  return '<section class="band"><span class="eyebrow">Mancha na axila tem jeito</span><h2>Ela pode ficar uniforme de novo</h2><div class="car car-one" id="car2">'+
+    CASOS_CLINICA.map(function(src,i){ return '<figure class="slide"><div class="one"><span class="tag-cl">Tratamento profissional</span><img src="'+esc(src)+'" alt="Antes e depois de axila tratada em clínica, caso '+(i+1)+'" loading="lazy"></div></figure>'; }).join("")+
+    '</div><div class="dots" id="dots2">'+CASOS_CLINICA.map(function(_,i){ return '<i data-i="'+i+'"></i>'; }).join("")+'</div>'+
+    '<p class="note">Resultados de atendimentos presenciais da profissional que criou o método, mostrados com autorização das clientes. Em casa, com o Regata Sem Medo, o resultado é mais gradual e varia de pessoa para pessoa.</p></section>';
+}
+function carousel(){
+  if(!ANTES_DEPOIS.length) return "";
+  return '<section class="band"><span class="eyebrow">Resultados de quem seguiu o método</span><h2>Antes e depois</h2><div class="car" id="car">'+
+    ANTES_DEPOIS.map(function(x){ return '<figure class="slide"><div class="ba"><div><img src="'+esc(x.antes)+'" alt="Antes" loading="lazy"><span>Antes</span></div><div><img src="'+esc(x.depois)+'" alt="Depois" loading="lazy"><span class="d">Depois</span></div></div><figcaption><b>'+esc(x.nome)+'</b> · '+esc(x.semana||"")+'</figcaption></figure>'; }).join("")+
+    '</div><div class="dots" id="dots">'+ANTES_DEPOIS.map(function(_,i){ return '<i data-i="'+i+'"></i>'; }).join("")+'</div>'+
+    '<p class="note">Fotos reais de clientes, publicadas com autorização e sem edição. Resultados variam de pessoa para pessoa.</p></section>';
+}
+/* passa sozinho a cada 4 s; para quando a pessoa arrasta */
+function startCarousel(){ initCar("car","dots"); initCar("car2","dots2"); }
+function initCar(cid,did){
+  var c=document.getElementById(cid); if(!c) return;
+  var dots=[].slice.call(document.querySelectorAll("#"+did+" i")), n=dots.length, i=0, auto=true;
+  function mark(){ i=Math.round(c.scrollLeft/c.clientWidth); dots.forEach(function(d,k){ d.classList.toggle("on",k===i); }); }
+  function to(k){ c.scrollTo({left:k*c.clientWidth,behavior:"smooth"}); }
+  dots.forEach(function(d,k){ d.onclick=function(){ auto=false; to(k); }; });
+  c.addEventListener("scroll",mark,{passive:true}); c.addEventListener("pointerdown",function(){ auto=false; });
+  mark(); setInterval(function(){ if(auto && n>1) to((i+1)%n); },4000);
+}
+
+function track(name, data){ try{ if(window.fbq){ fbq("trackCustom", name, data||{}); } }catch(e){} }
+function trackStd(name, data){ try{ if(window.fbq){ fbq("track", name, data||{}); } }catch(e){} }
+function checkoutHref(){
+  var q = location.search ? location.search.slice(1) : "";
+  return CHECKOUT_URL + (q ? (CHECKOUT_URL.indexOf("?")>-1 ? "&" : "?") + q : "");
+}
+
+var A = {}; /* respostas */
+var app = document.getElementById("app");
+
+/* 4 perguntas: 1 dor, 2 há quanto tempo, 3 o que já tentou, 4 causa (depilação).
+   O 3º item de cada opção da pergunta 1 completa a frase "Imagine voltar a ..." da página de vendas. */
+var Q = [
+  {id:"dor", t:"O que mais pesa para você hoje?", s:"Escolha a que mais aperta o coração.", o:[
+    ["Deixei de usar regata e blusa sem manga","👚","usar regata e blusa sem manga"],
+    ["Escondo o braço nas fotos","📸","levantar o braço nas fotos"],
+    ["Fico com vergonha na praia ou na piscina","🏖️","curtir a praia e a piscina"],
+    ["Fico insegura perto do parceiro","💞","ficar à vontade a dois"]]},
+  {id:"tempo", t:"Há quanto tempo você convive com isso?", o:[["Menos de 1 ano","🌱"],["De 1 a 3 anos","🌿"],["Mais de 3 anos","🌳"],["Desde sempre, que eu lembre","🫂"]]},
+  {id:"tentou", t:"O que você já tentou para resolver?", s:"Escolha o que você mais usou.", o:[["Limão","🍋"],["Bicarbonato","🧂"],["Cremes e produtos caros","💸"],["Receitas de vídeo da internet","📱"],["Nada ainda, não sabia por onde começar","🙋‍♀️"]]},
+  {id:"dep", t:"E como você costuma tirar os pelos da axila?", s:"Essa resposta revela a causa mais provável.", o:[["Lâmina","🪒"],["Cera","🍯"],["Creme depilatório","🧴"],["Pinça","✨"],["Laser, ou não depilo","💡"]]}
+];
+var NONE = "Nada ainda, não sabia por onde começar";
+var NQ = Q.length, TOTAL = NQ + 1, step = -1;
+
+/* acolhimento que abre a pergunta seguinte, conforme a resposta anterior */
+function hug(){
+  if(step===1){
+    var d = {
+      "Deixei de usar regata e blusa sem manga":"Escolher a roupa pensando no que esconder cansa. E no calor, então…",
+      "Escondo o braço nas fotos":"Ficar de braço colado no corpo em toda foto tira a graça de momentos que deviam ser leves.",
+      "Fico com vergonha na praia ou na piscina":"Ficar de canga ou camiseta enquanto todo mundo aproveita não é justo com você.",
+      "Fico insegura perto do parceiro":"Se preocupar com isso justo perto de quem você gosta pesa muito."
+    }[A.dor];
+    return '<div class="hug"><b>Eu entendo.</b> '+d+' Você não está sozinha: isso é muito mais comum do que parece.</div>';
+  }
+  if(step===2){
+    return '<div class="hug">'+(A.tempo==="Menos de 1 ano" ? "Que bom que você está cuidando disso cedo. Quanto antes, mais fácil." :
+      "É muito tempo carregando isso em silêncio. Hoje isso começa a mudar.")+'</div>';
+  }
+  if(step===3){
+    var tt = A.tentou||[];
+    if(tt.indexOf("Limão")>-1 || tt.indexOf("Bicarbonato")>-1)
+      return '<div class="hug warn"><b>Não foi culpa sua.</b> Limão e bicarbonato estão em todo vídeo, mas irritam a pele, e pele irritada escurece mais. Por isso não funcionou.</div>';
+    if(tt.indexOf(NONE)>-1)
+      return '<div class="hug">Ótimo: você vai começar já do jeito certo, sem estragar a pele no caminho.</div>';
+    return '<div class="hug"><b>Não foi culpa sua.</b> Sem tirar a causa, nenhum produto dá conta. É isso que a gente vai descobrir agora.</div>';
+  }
+  return "";
+}
+
+function bar(i){ return '<div class="bar" aria-hidden="true"><span style="width:'+Math.round(i/TOTAL*100)+'%"></span></div>'; }
+function brand(){ return '<div class="brand">Regata <i>Sem</i> Medo</div>'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function save(){ try{ sessionStorage.setItem("rsm-quiz", JSON.stringify({A:A, step:step})); }catch(e){} }
+function go(n){ step=n; save(); window.scrollTo(0,0); render(); }
+/* volta para onde a pessoa parou se a página recarregar (comum no navegador do Instagram) */
+function boot(){
+  var s=null; try{ s=JSON.parse(sessionStorage.getItem("rsm-quiz")||"null"); }catch(e){}
+  if(s && s.A && typeof s.step==="number" && s.step>=0 && s.step<NQ){ A=s.A; step=s.step; }
+  render();
+}
+
+function render(){
+  if(step<0) return cover();
+  if(step>=NQ) return loading();
+  var q = Q[step];
+  var h = brand()+'<button class="back" id="back">‹ Voltar</button>'+bar(step+1)+'<section class="screen">'+hug()+'<span class="eyebrow">Pergunta '+(step+1)+' de '+NQ+'</span><h2>'+q.t+'</h2>'+(q.s?'<p class="sub">'+q.s+'</p>':'')+'<div class="opts">';
+  q.o.forEach(function(o,i){
+    var sel = q.multi ? ((A[q.id]||[]).indexOf(o[0])>-1) : A[q.id]===o[0];
+    h += '<button class="opt'+(q.multi?' multi':'')+(sel?' sel':'')+'" data-i="'+i+'"><span class="ico" aria-hidden="true">'+String.fromCharCode(65+i)+'</span>'+esc(o[0])+'</button>';
+  });
+  h += '</div>'+(q.multi?'<button class="btn" id="next"'+((A[q.id]||[]).length?'':' disabled')+'>Continuar</button>':'')+'</section>';
+  app.innerHTML = h;
+  app.querySelectorAll(".opt").forEach(function(b){ b.onclick=function(){ pick(q, q.o[+b.dataset.i][0]); }; });
+  document.getElementById("back").onclick=function(){ go(step-1); };
+  var nx=document.getElementById("next"); if(nx) nx.onclick=function(){ track("QuizAnswer",{q:q.id}); go(step+1); };
+}
+
+function pick(q,v){
+  if(q.multi){
+    var arr=A[q.id]||[], k=arr.indexOf(v);
+    if(v===NONE){ arr = k>-1?[]:[v]; }
+    else { arr = arr.filter(function(x){return x!==NONE;}); if(k>-1) arr.splice(arr.indexOf(v),1); else arr.push(v); }
+    A[q.id]=arr; save(); render();
+  } else {
+    A[q.id] = q.id==="tentou" ? [v] : v; track("QuizAnswer",{q:q.id});  /* "tentou" fica em lista: hug() e result() leem assim */
+    setTimeout(function(){ go(step+1); },180);
+  }
+}
+
+function cover(){
+  app.innerHTML = brand()+'<section class="screen" style="text-align:center">'+
+    '<span class="pill-top">Teste gratuito</span>'+
+    '<h1>Descubra por que a sua axila escureceu e como <span class="nw">deixá-la</span> mais uniforme em casa</h1>'+
+    '<p class="sub">Com o Regata Sem Medo: 10 minutos por noite, sem limão e sem bicarbonato.</p>'+
+    '<ul class="xlist"><li>Chega de escolher a blusa pensando no braço</li><li>Chega de gastar com receita que piora a mancha</li><li>Chega de esconder o braço nas fotos</li></ul>'+
+    '<button class="btn" id="start">COMEÇAR</button>'+
+    '<figure class="frame"><span class="frame-tag">Resultado real de cliente</span><img src="img/axila-real.jpg" alt="Cliente mostrando a axila com o tom uniforme depois do tratamento" width="470" height="582"><figcaption>Resultado após ela <i>descobrir isso…</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
+    '<p class="note">Para maiores de 18 anos. Informativo, não substitui consulta médica.</p></section>';
+  document.getElementById("start").onclick=function(){ track("QuizStart"); go(0); };
+}
+
+function loading(){
+  track("QuizComplete"); trackStd("Lead",{content_name:"Quiz Regata Sem Medo"});
+  var steps=["Entendendo a sua história","Encontrando a causa mais provável","Montando o seu plano de 12 semanas"];
+  app.innerHTML = brand()+bar(TOTAL)+'<section class="loader"><div class="ring" id="ring"><b id="pct">0%</b></div><h2>Preparando o seu resultado</h2><ul class="steps">'+
+    steps.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ul></section>';
+  var lis=app.querySelectorAll(".steps li"), t0=Date.now(), D=3600, ring=document.getElementById("ring"), pct=document.getElementById("pct");
+  (function tick(){
+    var p=Math.min(1,(Date.now()-t0)/D), v=Math.round(p*100);
+    ring.style.setProperty("--p",v+"%"); pct.textContent=v+"%";
+    lis.forEach(function(li,i){ if(p>(i+1)/3-.02) li.classList.add("done"); });
+    if(p<1) requestAnimationFrame(tick); else setTimeout(result,300);
+  })();
+}
+
+function cause(){
+  if(A.dep==="Lâmina") return "A lâmina. Cada passada, principalmente a seco ou com lâmina gasta, inflama a pele um pouquinho. A pele se defende produzindo mais pigmento, e as marquinhas vão se somando.";
+  if(A.dep==="Cera"||A.dep==="Pinça") return "A "+A.dep.toLowerCase()+". Arrancar o pelo inflama a pele, e cada inflamação deixa uma marquinha escura que vai se somando com o tempo.";
+  if(A.dep==="Creme depilatório") return "Irritação do dia a dia: o creme depilatório, o perfume do desodorante e o atrito da roupa. Pele irritada se defende escurecendo.";
+  return "O atrito e o desodorante. Roupa justa, calor e o perfume do desodorante irritam a pele todos os dias, e ela responde escurecendo.";
+}
+
+function result(){
+  var o = Q[0].o.filter(function(x){return x[0]===A.dor;})[0], sit = o ? o[2] : "usar regata";
+  var avoid=[];
+  if(A.dep==="Lâmina") avoid.push("Lâmina a seco ou já gasta");
+  if(A.dep==="Cera"||A.dep==="Pinça") avoid.push(A.dep+" com frequência");
+  (A.tentou||[]).forEach(function(r){ if(r==="Limão"||r==="Bicarbonato") avoid.push(r+" na pele"); });
+  avoid.push("Desodorante com perfume ou álcool");
+  if(avoid.length<3) avoid.push("Esfregar a região com bucha, açúcar ou sal");
+  var long = A.tempo && A.tempo!=="Menos de 1 ano";
+  var c = cause(), k = c.indexOf(". "), causeTitle = k>-1 ? c.slice(0,k) : c, causeText = k>-1 ? c.slice(k+2) : "";
+
+  var h = brand()+'<section class="screen res">'+
+    '<div class="res-head"><span class="res-badge">Seu resultado está pronto</span>'+
+      '<h1>A culpa nunca foi sua.<br><em>E tem jeito.</em></h1>'+
+      '<p class="sub">'+(long?'Depois de tanto tempo, você merece uma solução que respeite a sua pele.':'Você chegou na hora certa para cuidar disso do jeito certo.')+'</p></div>'+'</section>';
+  offer(h + sales(sit));
+}
+
+function offer(html){
+  app.innerHTML = html;
+  var href=checkoutHref();
+  app.querySelectorAll("a.buy").forEach(function(a){ a.href=href; a.onclick=function(){ track("ClickCheckout"); }; });
+  startCarousel();
+  track("ViewOffer",{dor:A.dor||"pulou"}); trackStd("ViewContent",{content_name:"Regata Sem Medo"});
+}
+
+/* urgência verdadeira: semanas até o Carnaval; some sozinha quando a data passa */
+function urgency(){
+  var w = Math.floor((new Date(2027,1,6) - new Date()) / 6048e5);
+  if(w < 2 || w > 16) return "";
+  return '<p class="urg">Faltam <b>'+w+' semanas</b> para o Carnaval. Começando hoje, você chega lá com a axila calma e o tom já mais uniforme.</p>';
+}
+
+function sales(sit){
+  /* todo botão leva a frase de segurança logo abaixo */
+  var cta = function(t){ return '<div class="cta"><a class="btn buy" href="#">'+(t||'QUERO O REGATA SEM MEDO')+'<small>Acesso imediato no celular</small></a>'+
+    '<p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você vê o valor e finaliza na próxima tela. <b>Garantia de 7 dias:</b> não gostou, devolvemos tudo.</span></p></div>'; };
+  return '<div class="sales" id="oferta">'+
+
+  /* 1. promessa */
+  '<section class="screen offer-hero"><span class="eyebrow">Agora você sabe a causa</span>'+
+    '<h2>Chegou a hora de voltar a '+esc(sit)+' sem medo</h2>'+
+    '<p class="lead">O <b>Regata Sem Medo</b> ataca a raiz do escurecimento e devolve à sua axila um tom uniforme, de um jeito seguro, feito em casa, em poucos minutos por noite.</p>'+
+    '<figure class="frame"><span class="frame-tag">Você pode ter esse resultado</span><img src="img/axila-real.jpg" alt="Cliente mostrando a axila com o tom uniforme depois de seguir o método" width="470" height="582"><figcaption>Você pode ter <i>esse resultado</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
+    '<ul class="ticks"><li>Para de piorar já na primeira semana</li><li>Sem limão, sem bicarbonato, sem arriscar a pele</li><li>Sem clínica, sem sessão, sem sair de casa</li></ul>'+
+    urgency()+cta()+'</section>'+
+
+  video()+
+
+  /* 2. espelho da dor */
+  '<section class="band plum"><span class="eyebrow">Você se reconhece?</span>'+
+    '<h2>Se pelo menos uma dessas é você, este método foi feito para você</h2>'+
+    '<ul class="pains">'+
+      '<li>Abre o guarda-roupa e descarta tudo o que não tem manga</li>'+
+      '<li>Na foto, fica de braço colado no corpo</li>'+
+      '<li>Já esfregou limão, bicarbonato e nada mudou, ou ficou pior</li>'+
+      '<li>Na praia, não tira a camiseta</li>'+
+      '<li>Sente vergonha até de quem está mais perto de você</li>'+
+    '</ul></section>'+
+
+  /* 3. a revelação */
+  '<section class="band"><span class="eyebrow">O que ninguém te contou</span>'+
+    '<h2>A mancha não sai porque estão tratando do jeito errado</h2>'+
+    '<p class="lead c">Axila escura quase nunca é sujeira nem falta de cuidado. É a pele se defendendo de irritação: lâmina, atrito, perfume do desodorante e as próprias receitas "milagrosas".</p>'+
+    '<div class="loop"><span>Receita forte</span><span>Irritação</span><span>Mais mancha</span><span>Nova receita</span></div>'+
+    '<div class="solve"><h3>O Regata Sem Medo quebra esse ciclo</h3><p>Em vez de agredir, ele acalma. Em vez de esconder, ele trata a causa. Por isso funciona onde as receitas falharam, e por isso a mancha não volta com tanta facilidade.</p></div></section>'+
+
+  /* 4. a nova vida */
+  '<section class="band peach"><span class="eyebrow">Imagine daqui a algumas semanas</span>'+
+    '<h2>A sua axila deixa de ser um problema</h2>'+
+    (FOTOS.imagine ? '<img class="photo" src="'+esc(FOTOS.imagine)+'" alt="Amigas rindo juntas de regata na praia" loading="lazy">' : '')+
+    '<div class="benefits">'+
+      '<div><i>1</i><h3>Na foto</h3><p>Você levanta o braço e nem lembra de se preocupar.</p></div>'+
+      '<div><i>2</i><h3>No guarda-roupa</h3><p>Escolhe a blusa porque gostou, não pela manga.</p></div>'+
+      '<div><i>3</i><h3>Na praia</h3><p>Tira a canga e aproveita o dia inteiro.</p></div>'+
+      '<div><i>4</i><h3>Depois de depilar</h3><p>Nada de ardor, nada de vermelhidão.</p></div>'+
+    '</div></section>'+
+
+  casos()+carousel()+
+
+  /* 5. jornada */
+  '<section class="band"><span class="eyebrow">A sua jornada</span>'+
+    '<h2>O que você vai sentir, semana a semana</h2>'+
+    '<ol class="journey">'+
+      '<li><b>Semana 1</b><span>A axila para de arder depois de depilar. A pele finalmente fica calma.</span></li>'+
+      '<li><b>Semanas 2 a 4</b><span>A pele fica mais macia e bonita ao toque, sem aquele aspecto opaco.</span></li>'+
+      '<li><b>Semanas 8 a 12</b><span>O tom fica uniforme, e as fotos mostram a diferença.</span></li>'+
+    '</ol><p class="note">Cada pele tem o seu ritmo. O método mostra como acompanhar a sua evolução.</p></section>'+
+
+  /* 6. conversas reais (só aparece quando houver) */
+  (CONVERSAS.length ? '<section class="band"><span class="eyebrow">Quem já está seguindo</span><h2>Mensagens que recebemos</h2><div class="chats">'+
+    CONVERSAS.map(function(c){
+      return '<div class="wa"><div class="wa-top">'+(c.foto?'<img src="'+esc(c.foto)+'" alt="">':'<span class="wa-av">'+esc(c.nome.charAt(0))+'</span>')+'<b>'+esc(c.nome)+'</b></div><div class="wa-body">'+
+        c.msgs.map(function(m){ return '<p class="'+(m.de==='nos'?'me':'')+'">'+esc(m.t)+'<small>'+esc(m.h||'')+'</small></p>'; }).join('')+'</div></div>';
+    }).join('')+'</div><p class="note">Conversas reais, publicadas com autorização. Resultados variam de pessoa para pessoa.</p></section>' : '')+
+  (DEPOIMENTOS.length ? '<section class="band"><span class="eyebrow">Quem já está seguindo</span><h2>O que elas dizem</h2><div class="deps">'+
+    DEPOIMENTOS.map(function(d){ return '<div class="dep">'+(d.foto?'<img src="'+esc(d.foto)+'" alt="" loading="lazy">':'<span></span>')+'<p><span class="stars">★★★★★</span><br>'+esc(d.texto)+'<br><b>'+esc(d.nome)+'</b></p></div>'; }).join('')+
+    '</div><p class="note">Relatos reais de clientes. Resultados variam de pessoa para pessoa.</p></section>' : '')+
+  (REVISAO ? '<section class="band"><div class="card mint"><h3>Conteúdo revisado</h3><p>Revisado por '+esc(REVISAO)+'.</p></div></section>' : '')+
+
+  /* 7. para quem é */
+  '<section class="band mint"><span class="eyebrow">Para quem é</span>'+
+    '<h2>O Regata Sem Medo é para você se…</h2>'+
+    '<ul class="ticks big"><li>Já tentou de tudo e a mancha não saiu, ou piorou</li><li>Quer um caminho seguro, que não agride a pele</li><li>Tem pouco tempo e precisa de algo simples</li><li>Quer voltar a usar o que gosta, sem esconder nada</li></ul></section>'+
+
+  /* 8. tudo o que ela leva */
+  '<section class="band"><div class="offer-card"><span class="eyebrow">Comece hoje</span>'+
+    '<h2>Regata Sem Medo</h2><p>Tudo o que você precisa para tratar a causa e acompanhar a sua evolução, no seu celular:</p>'+
+    '<ul class="ticks"><li>O Regata Sem Medo completo, passo a passo</li><li>O plano de 12 semanas, pronto para seguir</li><li>Bônus: checklist e calendário de acompanhamento</li><li>Acesso para sempre, no celular ou no computador</li></ul>'+
+    cta('QUERO COMEÇAR AGORA')+'</div></section>'+
+
+  /* 9. garantia */
+  '<section class="band mint gband"><div class="gbox">'+
+    '<div class="gseal" aria-hidden="true"><span><b>7</b>dias de<br>garantia</span></div>'+
+    '<span class="eyebrow">Garantia incondicional</span><h2>O risco é todo nosso</h2>'+
+    '<p class="glead">Entre, leia e comece. Se em até 7 dias você achar que não é para você, devolvemos <b>100% do valor</b>, sem perguntas e sem burocracia.</p>'+
+    '<ol class="gsteps"><li><b>1</b><span>Você entra e recebe tudo na hora</span></li><li><b>2</b><span>Testa com calma por 7 dias</span></li><li><b>3</b><span>Não gostou? 1 mensagem e o dinheiro volta</span></li></ol>'+
+    '<p class="gfoot">Quem assume o risco somos nós, não você.</p>'+
+  '</div></section>'+
+
+  /* 10. dúvidas */
+  '<section class="band"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2><div class="faq">'+
+    '<details><summary>É um creme? Vou receber algo em casa?</summary><p>Não. Regata Sem Medo é um método digital. Você recebe o acesso por e-mail e começa pelo celular, na hora.</p></details>'+
+    '<details><summary>Em quanto tempo vejo resultado?</summary><p>A pele costuma acalmar já na primeira semana. O tom fica mais uniforme entre 8 e 12 semanas.</p></details>'+
+    '<details><summary>Vou precisar comprar produtos caros?</summary><p>Não. O método usa coisas simples, fáceis de achar e baratas.</p></details>'+
+    '<details><summary>Funciona para pele negra?</summary><p>Sim. É gentil e serve para todos os tons. O objetivo é deixar a região uniforme com o seu tom natural, não mudar a sua cor.</p></details>'+
+    '<details><summary>Tenho pele sensível. É seguro?</summary><p>Sim. O método foi pensado para pele sensível e ensina a testar tudo antes. Ele é informativo e não substitui consulta médica.</p></details>'+
+    '<details><summary>Serve para homem?</summary><p>Serve. As causas do escurecimento são as mesmas.</p></details>'+
+    '<details><summary>É seguro comprar?</summary><p>Sim. A compra é feita em plataforma de pagamento segura, por Pix ou cartão, e nós não vemos os dados do seu cartão.</p></details>'+
+    '<details><summary>Como falo com o suporte?</summary><p>Pelo WhatsApp (73) 99846-0948 ou pelo e-mail '+esc(SUPORTE_EMAIL)+'. Respondemos em até 1 dia útil.</p></details>'+
+  '</div>'+cta()+'</section>'+
+
+  '<footer class="foot"><p>Regata Sem Medo · Produto digital (e-book)</p>'+(!EMPRESA ? '' : '<p>'+esc(EMPRESA)+'</p>')+'<p>'+esc(SUPORTE_EMAIL)+'</p><p><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></p><p>Este guia é informativo e não substitui consulta médica. Resultados variam de pessoa para pessoa.</p><p>Este site não faz parte do Facebook ou da Meta.</p></footer>'+
+  '</div>';
+}
+
+function cookieOk(){ try{ return localStorage.getItem("cookies-ok")==="1"; }catch(e){ return false; } }
+if(!cookieOk()) setTimeout(function(){ document.getElementById("cookie").hidden=false; }, 4000);
+document.getElementById("cookieOk").onclick=function(){ try{ localStorage.setItem("cookies-ok","1"); }catch(e){} document.getElementById("cookie").hidden=true; };
+boot();
+</script>
+
+</body>
+</html>
