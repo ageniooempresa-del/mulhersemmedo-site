@@ -457,7 +457,7 @@ html{overflow-x:clip}
    CHECKOUT_URL: link do checkout (Cakto, Wiven etc.). Os parâmetros UTM da URL do anúncio são repassados ao checkout (UTMify).
    Pixel da Meta: cole o código base do pixel no <head> da hospedagem. Este arquivo dispara os eventos se window.fbq existir. */
 var CHECKOUT_URL = "https://pay.cakto.com.br/q2vqez5_1399576";
-var PRICE = "R$ 47";
+var PRICE = "R$ 17";
 /* Suporte e nome do vendedor: aparecem no rodapé. EMPRESA vazio = a linha não aparece. */
 var SUPORTE_EMAIL = "contato@suabeleza.com";
 var EMPRESA = "";
@@ -578,8 +578,9 @@ function render(){
     var sel = q.multi ? ((A[q.id]||[]).indexOf(o[0])>-1) : A[q.id]===o[0];
     h += '<button class="opt'+(q.multi?' multi':'')+(sel?' sel':'')+'" data-i="'+i+'"><span class="ico" aria-hidden="true">'+String.fromCharCode(65+i)+'</span>'+esc(o[0])+'</button>';
   });
-  h += '</div>'+(q.multi?'<button class="btn" id="next"'+((A[q.id]||[]).length?'':' disabled')+'>Continuar</button>':'')+'</section>';
+  h += '</div>'+(q.multi?'<button class="btn" id="next"'+((A[q.id]||[]).length?'':' disabled')+'>Continuar</button>':'')+'<button class="skip mini" id="skip">Pular e ver o guia</button></section>';
   app.innerHTML = h;
+  document.getElementById("skip").onclick=skipQuiz;
   app.querySelectorAll(".opt").forEach(function(b){ b.onclick=function(){ pick(q, q.o[+b.dataset.i][0]); }; });
   document.getElementById("back").onclick=function(){ go(step-1); };
   var nx=document.getElementById("next"); if(nx) nx.onclick=function(){ track("QuizAnswer",{q:q.id}); go(step+1); };
@@ -604,10 +605,15 @@ function cover(){
     '<p class="sub">Com o Regata Sem Medo: 10 minutos por noite, sem limão e sem bicarbonato.</p>'+
     '<ul class="xlist"><li>Chega de escolher a blusa pensando no braço</li><li>Chega de gastar com receita que piora a mancha</li><li>Chega de esconder o braço nas fotos</li></ul>'+
     '<button class="btn" id="start">COMEÇAR</button>'+
+    '<button class="skip" id="skip">Pular o teste e ver o guia</button>'+
     '<figure class="frame"><span class="frame-tag">Resultado real de cliente</span><img fetchpriority="high" decoding="async" src="img/axila-real.webp" alt="Cliente mostrando a axila com o tom uniforme depois do tratamento" width="470" height="582"><figcaption>Resultado após ela <i>descobrir isso…</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
     '<p class="note">Para maiores de 18 anos. Informativo, não substitui consulta médica.</p></section>';
   document.getElementById("start").onclick=function(){ track("QuizStart"); go(0); };
+  document.getElementById("skip").onclick=skipQuiz;
 }
+
+/* atalho para quem já quer comprar: vai direto para a oferta, sem o resultado do teste */
+function skipQuiz(){ track("QuizSkip"); window.scrollTo(0,0); offer(brand()+sales("usar regata")); }
 
 function loading(){
   track("QuizComplete"); trackStd("Lead",{content_name:"Quiz Regata Sem Medo"});
@@ -666,7 +672,8 @@ function urgency(){
 function sales(sit){
   /* todo botão leva a frase de segurança logo abaixo */
   var cta = function(t){ return '<div class="cta"><a class="btn buy" href="#">'+(t||'QUERO O REGATA SEM MEDO')+'<small>Acesso imediato no celular</small></a>'+
-    '<p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Você vê o valor e finaliza na próxima tela. <b>Garantia de 7 dias:</b> não gostou, devolvemos tudo.</span></p></div>'; };
+    '<p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pagamento único de <b>'+PRICE+'</b>, por Pix ou cartão. <b>Garantia de 7 dias:</b> não gostou, devolvemos tudo.</span></p></div>'; };
+  var price = '<div class="pricebox"><span class="from">Hoje, por apenas</span><span class="v">'+PRICE+'</span><span class="c">pagamento único · acesso para sempre</span></div>';
   return '<div class="sales" id="oferta">'+
 
   /* 1. promessa */
@@ -675,7 +682,7 @@ function sales(sit){
     '<p class="lead">O <b>Regata Sem Medo</b> ataca a raiz do escurecimento e devolve à sua axila um tom uniforme, de um jeito seguro, feito em casa, em poucos minutos por noite.</p>'+
     '<figure class="frame"><span class="frame-tag">Você pode ter esse resultado</span><img loading="lazy" decoding="async" src="img/axila-real.webp" alt="Cliente mostrando a axila com o tom uniforme depois de seguir o método" width="470" height="582"><figcaption>Você pode ter <i>esse resultado</i><small>Cliente após 2 semanas seguindo o método, com orientação online da profissional que o criou. No guia você recebe esse mesmo passo a passo e, se tiver qualquer dúvida no caminho, é só chamar a gente no WhatsApp. Foto publicada com autorização. Resultados variam de pessoa para pessoa.</small></figcaption></figure>'+
     '<ul class="ticks"><li>Para de piorar já na primeira semana</li><li>Sem limão, sem bicarbonato, sem arriscar a pele</li><li>Sem clínica, sem sessão, sem sair de casa</li></ul>'+
-    urgency()+cta()+'</section>'+
+    urgency()+price+cta()+'</section>'+
 
   video()+
 
@@ -739,7 +746,7 @@ function sales(sit){
   '<section class="band"><div class="offer-card"><span class="eyebrow">Comece hoje</span>'+
     '<h2>Regata Sem Medo</h2><p>Tudo o que você precisa para tratar a causa e acompanhar a sua evolução, no seu celular:</p>'+
     '<ul class="ticks"><li>O Regata Sem Medo completo, passo a passo</li><li>O plano de 12 semanas, pronto para seguir</li><li>Bônus: checklist e calendário de acompanhamento</li><li>Acesso para sempre, no celular ou no computador</li></ul>'+
-    cta('QUERO COMEÇAR AGORA')+'</div></section>'+
+    price+cta('QUERO COMEÇAR AGORA')+'</div></section>'+
 
   /* 9. garantia */
   '<section class="band mint gband"><div class="gbox">'+
